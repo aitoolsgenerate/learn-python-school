@@ -38,6 +38,7 @@ import { CssBrandLogo, Css3ShieldIcon } from './components/CssBrandLogo';
 import { CssCodeEditor } from './components/CssCodeEditor';
 import { CssExercisesAndQuiz } from './components/CssExercisesAndQuiz';
 import { CssSidebar } from './components/CssSidebar';
+import { LearningSchoolsDropdown, SchoolMenuItems } from '../components/LearningSchoolsDropdown';
 import {
   ALL_CSS_LESSONS,
   CSS_LESSON_GROUPS,
@@ -318,19 +319,7 @@ function CssHeader({ completedCount }: { completedCount: number }) {
             Home
           </NavLink>
 
-          <a
-            href="./"
-            className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:text-[#0878E8] hover:border-[#0878E8] transition-colors"
-          >
-            Learn Python School
-          </a>
-
-          <a
-            href="./learn-html-school.html"
-            className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent text-[#E34F26] hover:border-[#E34F26] transition-colors"
-          >
-            Learn HTML School
-          </a>
+          <LearningSchoolsDropdown currentSchool="css" accentColor="#1572B6" />
 
           <NavLink
             to="/tutorials"
@@ -453,20 +442,12 @@ function CssHeader({ completedCount }: { completedCount: number }) {
           >
             Home (Learn CSS School)
           </NavLink>
-          <a
-            href="./"
-            onClick={() => setMobileOpen(false)}
-            className="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#0878E8] hover:bg-slate-50"
-          >
-            Learn Python School
-          </a>
-          <a
-            href="./learn-html-school.html"
-            onClick={() => setMobileOpen(false)}
-            className="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#E34F26] hover:bg-slate-50"
-          >
-            Learn HTML School
-          </a>
+          <div className="pt-2 mt-2 border-t border-slate-200">
+            <div className="px-3 py-1 text-xs font-bold uppercase tracking-wider text-slate-400">
+              Learning Schools
+            </div>
+            <SchoolMenuItems currentSchool="css" onNavigate={() => setMobileOpen(false)} />
+          </div>
           <NavLink
             to="/tutorials"
             onClick={() => setMobileOpen(false)}

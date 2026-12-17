@@ -6,46 +6,16 @@ import {
   User as UserIcon,
   LayoutDashboard,
   ChevronDown,
-  Code2,
-  FileCode2,
-  Palette,
-  BookOpen,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { useAuthProgress } from '../context/AuthProgressContext';
+import { LearningSchoolsDropdown, SchoolMenuItems } from './LearningSchoolsDropdown';
 
 const MAIN_NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
   { label: 'Certificates', to: '/certificates' },
   { label: 'Contact', to: '/contact' },
-];
-
-// Add future schools here and set available: true when their pages are published.
-// Keeping destinations in one list makes the menu easy to expand with JavaScript,
-// PHP, and other learning tracks without lengthening the main navigation.
-const LEARNING_SCHOOLS = [
-  {
-    label: 'Learn Python School',
-    description: 'Learn Python programming step by step.',
-    icon: Code2,
-    to: '/',
-    available: true,
-  },
-  {
-    label: 'Learn HTML School',
-    description: 'Learn HTML and build web pages.',
-    icon: FileCode2,
-    to: '/learn-html-school',
-    available: false,
-  },
-  {
-    label: 'Learn CSS School',
-    description: 'Style websites with modern CSS.',
-    icon: Palette,
-    to: '/learn-css-school',
-    available: false,
-  },
 ];
 
 const PYTHON_TOPIC_BAR = [
@@ -59,74 +29,8 @@ const PYTHON_TOPIC_BAR = [
   { label: 'Advanced Python', to: '/lessons/sets' },
 ];
 
-function SchoolMenuItems({ onNavigate }: { onNavigate?: () => void }) {
-  return (
-    <>
-      {LEARNING_SCHOOLS.map((school) => {
-        const Icon = school.icon;
-        return school.available ? (
-          <Link
-            key={school.label}
-            to={school.to}
-            onClick={onNavigate}
-            className="flex items-start gap-3 rounded-xl px-3 py-3 hover:bg-slate-50 transition-colors"
-          >
-            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0878E8]/10 text-[#0878E8]">
-              <Icon className="h-5 w-5" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-sm font-semibold text-[#10243A]">{school.label}</span>
-              <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">
-                {school.description}
-              </span>
-            </span>
-            <span className="text-xs font-semibold text-[#19A66A]">Open</span>
-          </Link>
-        ) : (
-          <div
-            key={school.label}
-            aria-disabled="true"
-            title="This school page has not been published in this project yet."
-            className="flex items-start gap-3 rounded-xl px-3 py-3 opacity-65 cursor-not-allowed"
-          >
-            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
-              <Icon className="h-5 w-5" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-sm font-semibold text-[#10243A]">{school.label}</span>
-              <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">
-                {school.description}
-              </span>
-            </span>
-            <span className="text-[11px] font-semibold text-slate-500">Coming soon</span>
-          </div>
-        );
-      })}
-      <div className="mt-2 border-t border-slate-100 pt-2">
-        <Link
-          to="/courses"
-          onClick={onNavigate}
-          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-[#0878E8]"
-        >
-          <BookOpen className="h-4 w-4" />
-          Python Courses
-        </Link>
-        <Link
-          to="/tutorials"
-          onClick={onNavigate}
-          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-[#0878E8]"
-        >
-          <Code2 className="h-4 w-4" />
-          Python Tutorials
-        </Link>
-      </div>
-    </>
-  );
-}
-
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [schoolsOpen, setSchoolsOpen] = useState(false);
   const [mobileSchoolsOpen, setMobileSchoolsOpen] = useState(false);
   const { user } = useAuthProgress();
   const location = useLocation();
@@ -158,44 +62,7 @@ export function Header() {
             </NavLink>
           ))}
 
-          <div
-            className="relative"
-            onMouseEnter={() => setSchoolsOpen(true)}
-            onMouseLeave={() => setSchoolsOpen(false)}
-          >
-            <button
-              type="button"
-              aria-haspopup="true"
-              aria-expanded={schoolsOpen}
-              onClick={() => setSchoolsOpen((open) => !open)}
-              onKeyDown={(event) => {
-                if (event.key === 'Escape') setSchoolsOpen(false);
-              }}
-              className={`inline-flex items-center gap-1 whitespace-nowrap border-b-2 py-1 transition-colors ${
-                schoolsOpen || location.pathname.startsWith('/learn-')
-                  ? 'border-[#0878E8] font-semibold text-[#0878E8]'
-                  : 'border-transparent hover:border-slate-300 hover:text-[#10243A]'
-              }`}
-            >
-              Learning Schools
-              <ChevronDown className={`h-4 w-4 transition-transform ${schoolsOpen ? 'rotate-180' : ''}`} />
-            </button>
-
-            {schoolsOpen && (
-              <div
-                role="menu"
-                aria-label="Choose your learning school"
-                className="absolute right-0 top-full z-50 mt-3 w-[340px] rounded-2xl border border-slate-200 bg-white p-2 shadow-xl"
-              >
-                <div className="px-3 pb-2 pt-2">
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                    Choose Your Learning School
-                  </p>
-                </div>
-                <SchoolMenuItems onNavigate={() => setSchoolsOpen(false)} />
-              </div>
-            )}
-          </div>
+          <LearningSchoolsDropdown currentSchool="python" accentColor="#0878E8" showPythonLinks />
         </nav>
 
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
@@ -305,6 +172,8 @@ export function Header() {
           {mobileSchoolsOpen && (
             <div className="ml-2 rounded-xl border border-slate-200 p-2">
               <SchoolMenuItems
+                currentSchool="python"
+                showPythonLinks
                 onNavigate={() => {
                   setMobileOpen(false);
                   setMobileSchoolsOpen(false);

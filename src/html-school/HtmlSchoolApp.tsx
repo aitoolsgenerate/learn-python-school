@@ -31,6 +31,7 @@ import { HtmlBrandLogo, Html5ShieldIcon } from './components/HtmlBrandLogo';
 import { HtmlCodeEditor } from './components/HtmlCodeEditor';
 import { HtmlExercisesAndQuiz } from './components/HtmlExercisesAndQuiz';
 import { HtmlSidebar } from './components/HtmlSidebar';
+import { LearningSchoolsDropdown, SchoolMenuItems } from '../components/LearningSchoolsDropdown';
 import {
   ALL_HTML_LESSONS,
   HTML_LESSON_GROUPS,
@@ -210,27 +211,6 @@ function HtmlHeader({ completedCount }: { completedCount: number }) {
             Home
           </NavLink>
 
-          <a
-            href="./"
-            className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:text-[#0878E8] hover:border-[#0878E8] transition-colors"
-          >
-            Learn Python School
-          </a>
-
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) =>
-              `whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
-                isActive
-                  ? 'text-[#E34F26] border-[#E34F26] font-semibold'
-                  : 'border-transparent hover:text-[#10243A] hover:border-slate-300'
-              }`
-            }
-          >
-            Learn HTML School
-          </NavLink>
-
           <NavLink
             to="/tutorials"
             className={({ isActive }) =>
@@ -244,12 +224,7 @@ function HtmlHeader({ completedCount }: { completedCount: number }) {
             HTML Tutorials
           </NavLink>
 
-          <a
-            href="./learn-css-school.html"
-            className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent text-[#1572B6] font-semibold hover:border-[#1572B6] transition-colors"
-          >
-            Learn CSS School
-          </a>
+          <LearningSchoolsDropdown currentSchool="html" accentColor="#E34F26" />
         </nav>
 
         {/* Action Zone */}
@@ -350,13 +325,12 @@ function HtmlHeader({ completedCount }: { completedCount: number }) {
           >
             HTML Tutorials
           </NavLink>
-          <a
-            href="./learn-css-school.html"
-            onClick={() => setMobileOpen(false)}
-            className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-[#1572B6] hover:bg-slate-50"
-          >
-            Learn CSS School
-          </a>
+          <div className="pt-2 mt-2 border-t border-slate-200">
+            <div className="px-3 py-1 text-xs font-bold uppercase tracking-wider text-slate-400">
+              Learning Schools
+            </div>
+            <SchoolMenuItems currentSchool="html" onNavigate={() => setMobileOpen(false)} />
+          </div>
         </div>
       )}
     </header>
