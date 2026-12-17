@@ -29,9 +29,9 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Build production bundle
-        env:
+       env:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
-        run: bun run build   
+        run: bun run build
         env:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
         run: bun run build
