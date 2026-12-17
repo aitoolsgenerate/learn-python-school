@@ -43,6 +43,22 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <a
+                  href="./learn-html-school.html"
+                  className="hover:text-white transition-colors"
+                >
+                  Learn HTML School (48 Chapters)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="./learn-css-school.html"
+                  className="hover:text-white transition-colors"
+                >
+                  Learn CSS School (55 Chapters)
+                </a>
+              </li>
+              <li>
                 <Link
                   to="/resources/datacamp"
                   className="hover:text-white transition-colors"

@@ -39,5 +39,14 @@ export default defineConfig(() => {
       hmr: process.env.DISABLE_HMR !== 'true',
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          htmlSchool: path.resolve(__dirname, 'learn-html-school.html'),
+          cssSchool: path.resolve(__dirname, 'learn-css-school.html'),
+        },
+      },
+    },
   };
 });

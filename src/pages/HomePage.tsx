@@ -14,6 +14,8 @@ import {
 import { AdPlaceholder } from '../components/AdPlaceholder';
 import { PythonEditor } from '../components/PythonEditor';
 import { ALL_LESSONS, LESSON_GROUPS } from '../data/lessons';
+import { Html5ShieldIcon } from '../html-school/components/HtmlBrandLogo';
+import { Css3ShieldIcon } from '../css-school/components/CssBrandLogo';
 import { resolveAssetPath, usePageMeta } from '../utils/seo';
 
 const HERO_IMG = resolveAssetPath('/src/assets/images/hero_python_learning_1797507470725.jpg');
@@ -205,6 +207,67 @@ export function HomePage() {
               </Link>
             </div>
           ))}
+        </div>
+
+        {/* Companion School Cards: Learn HTML School & Learn CSS School */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="flex items-start gap-4">
+              <div className="p-2.5 rounded-xl bg-[#F4F6FA] border border-slate-200 shrink-0">
+                <Html5ShieldIcon size={34} />
+              </div>
+              <div className="space-y-1.5">
+                <div className="text-xs font-semibold text-[#E34F26]">
+                  HTML5 · 48 Interactive Chapters
+                </div>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#10243A]">
+                  Learn HTML School
+                </h3>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Learn HTML from beginner to advanced. Explore interactive tutorials, write HTML
+                  code, build webpages, and practice with live previews.
+                </p>
+              </div>
+            </div>
+            <div>
+              <a
+                href="./learn-html-school.html"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#E34F26] text-white text-sm font-semibold hover:bg-[#c8411c] transition-colors whitespace-nowrap"
+              >
+                <span>Start Learning HTML</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="flex items-start gap-4">
+              <div className="p-2.5 rounded-xl bg-[#F4F6FA] border border-slate-200 shrink-0">
+                <Css3ShieldIcon size={34} />
+              </div>
+              <div className="space-y-1.5">
+                <div className="text-xs font-semibold text-[#1572B6]">
+                  CSS3 · 55 Interactive Chapters &amp; 10 Projects
+                </div>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#10243A]">
+                  Learn CSS School
+                </h3>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Learn CSS from beginner to advanced. Style modern websites, practice Flexbox and
+                  CSS Grid, explore interactive examples, and preview designs live.
+                </p>
+              </div>
+            </div>
+            <div>
+              <a
+                href="./learn-css-school.html"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#1572B6] text-white text-sm font-semibold hover:bg-[#0f5c96] transition-colors whitespace-nowrap"
+              >
+                <span>Start Learning CSS</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 

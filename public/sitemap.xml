@@ -37,4 +37,6 @@
   <url><loc>/lessons/map-filter-reduce</loc><priority>0.8</priority></url>
   <url><loc>/lessons/parsing-csv-files</loc><priority>0.8</priority></url>
   <url><loc>/resources/datacamp</loc><priority>0.6</priority></url>
+  <url><loc>/learn-html-school.html</loc><priority>0.9</priority></url>
+  <url><loc>/learn-css-school.html</loc><priority>0.9</priority></url>
 </urlset>
