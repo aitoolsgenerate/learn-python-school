@@ -4,7 +4,7 @@
  */
 
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { HashRouter, Route, Routes } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AuthProgressProvider } from './context/AuthProgressContext';
 import { Header } from './components/Header';
@@ -42,12 +42,10 @@ function RouteLoadingFallback() {
 }
 
 export default function App() {
-  const basename = import.meta.env.BASE_URL || '/';
-
   return (
     <ErrorBoundary>
       <AuthProgressProvider>
-        <BrowserRouter basename={basename}>
+        <HashRouter>
           <div className="min-h-screen flex flex-col bg-[#F4F6FA] text-[#10243A]">
             <Header />
             <div className="flex-1">
@@ -72,7 +70,7 @@ export default function App() {
             </div>
             <Footer />
           </div>
-        </BrowserRouter>
+        </HashRouter>
       </AuthProgressProvider>
     </ErrorBoundary>
   );
