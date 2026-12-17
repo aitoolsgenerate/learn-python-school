@@ -1,16 +1,51 @@
 import { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, User as UserIcon, LayoutDashboard } from 'lucide-react';
+import {
+  Menu,
+  X,
+  User as UserIcon,
+  LayoutDashboard,
+  ChevronDown,
+  Code2,
+  FileCode2,
+  Palette,
+  BookOpen,
+} from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { useAuthProgress } from '../context/AuthProgressContext';
 
 const MAIN_NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
-  { label: 'Courses', to: '/courses' },
-  { label: 'Tutorials', to: '/tutorials' },
   { label: 'Certificates', to: '/certificates' },
   { label: 'Contact', to: '/contact' },
+];
+
+// Add future schools here and set available: true when their pages are published.
+// Keeping destinations in one list makes the menu easy to expand with JavaScript,
+// PHP, and other learning tracks without lengthening the main navigation.
+const LEARNING_SCHOOLS = [
+  {
+    label: 'Learn Python School',
+    description: 'Learn Python programming step by step.',
+    icon: Code2,
+    to: '/',
+    available: true,
+  },
+  {
+    label: 'Learn HTML School',
+    description: 'Learn HTML and build web pages.',
+    icon: FileCode2,
+    to: '/learn-html-school',
+    available: false,
+  },
+  {
+    label: 'Learn CSS School',
+    description: 'Style websites with modern CSS.',
+    icon: Palette,
+    to: '/learn-css-school',
+    available: false,
+  },
 ];
 
 const PYTHON_TOPIC_BAR = [
@@ -24,21 +59,87 @@ const PYTHON_TOPIC_BAR = [
   { label: 'Advanced Python', to: '/lessons/sets' },
 ];
 
+function SchoolMenuItems({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <>
+      {LEARNING_SCHOOLS.map((school) => {
+        const Icon = school.icon;
+        return school.available ? (
+          <Link
+            key={school.label}
+            to={school.to}
+            onClick={onNavigate}
+            className="flex items-start gap-3 rounded-xl px-3 py-3 hover:bg-slate-50 transition-colors"
+          >
+            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0878E8]/10 text-[#0878E8]">
+              <Icon className="h-5 w-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold text-[#10243A]">{school.label}</span>
+              <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">
+                {school.description}
+              </span>
+            </span>
+            <span className="text-xs font-semibold text-[#19A66A]">Open</span>
+          </Link>
+        ) : (
+          <div
+            key={school.label}
+            aria-disabled="true"
+            title="This school page has not been published in this project yet."
+            className="flex items-start gap-3 rounded-xl px-3 py-3 opacity-65 cursor-not-allowed"
+          >
+            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+              <Icon className="h-5 w-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold text-[#10243A]">{school.label}</span>
+              <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">
+                {school.description}
+              </span>
+            </span>
+            <span className="text-[11px] font-semibold text-slate-500">Coming soon</span>
+          </div>
+        );
+      })}
+      <div className="mt-2 border-t border-slate-100 pt-2">
+        <Link
+          to="/courses"
+          onClick={onNavigate}
+          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-[#0878E8]"
+        >
+          <BookOpen className="h-4 w-4" />
+          Python Courses
+        </Link>
+        <Link
+          to="/tutorials"
+          onClick={onNavigate}
+          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-[#0878E8]"
+        >
+          <Code2 className="h-4 w-4" />
+          Python Tutorials
+        </Link>
+      </div>
+    </>
+  );
+}
+
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [schoolsOpen, setSchoolsOpen] = useState(false);
+  const [mobileSchoolsOpen, setMobileSchoolsOpen] = useState(false);
   const { user } = useAuthProgress();
   const location = useLocation();
 
   return (
-    <header className="no-print sticky top-0 z-40 bg-white border-b border-slate-200">
-      {/* Main Header Row */}
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+    <header className="no-print sticky top-0 z-40 border-b border-slate-200 bg-white">
+      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <BrandLogo />
 
-        {/* Primary Desktop Navigation */}
+        {/* Short desktop navigation with one expandable Learning Schools menu */}
         <nav
           aria-label="Main navigation"
-          className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600"
+          className="hidden items-center gap-5 text-sm font-medium text-slate-600 lg:flex"
         >
           {MAIN_NAV_LINKS.map((item) => (
             <NavLink
@@ -46,73 +147,110 @@ export function Header() {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
+                `shrink-0 whitespace-nowrap border-b-2 py-1 transition-colors ${
                   isActive
-                    ? 'text-[#0878E8] border-[#0878E8] font-semibold'
-                    : 'border-transparent hover:text-[#10243A] hover:border-slate-300'
+                    ? 'border-[#0878E8] font-semibold text-[#0878E8]'
+                    : 'border-transparent hover:border-slate-300 hover:text-[#10243A]'
                 }`
               }
             >
               {item.label}
             </NavLink>
           ))}
+
+          <div
+            className="relative"
+            onMouseEnter={() => setSchoolsOpen(true)}
+            onMouseLeave={() => setSchoolsOpen(false)}
+          >
+            <button
+              type="button"
+              aria-haspopup="true"
+              aria-expanded={schoolsOpen}
+              onClick={() => setSchoolsOpen((open) => !open)}
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') setSchoolsOpen(false);
+              }}
+              className={`inline-flex items-center gap-1 whitespace-nowrap border-b-2 py-1 transition-colors ${
+                schoolsOpen || location.pathname.startsWith('/learn-')
+                  ? 'border-[#0878E8] font-semibold text-[#0878E8]'
+                  : 'border-transparent hover:border-slate-300 hover:text-[#10243A]'
+              }`}
+            >
+              Learning Schools
+              <ChevronDown className={`h-4 w-4 transition-transform ${schoolsOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            {schoolsOpen && (
+              <div
+                role="menu"
+                aria-label="Choose your learning school"
+                className="absolute right-0 top-full z-50 mt-3 w-[340px] rounded-2xl border border-slate-200 bg-white p-2 shadow-xl"
+              >
+                <div className="px-3 pb-2 pt-2">
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    Choose Your Learning School
+                  </p>
+                </div>
+                <SchoolMenuItems onNavigate={() => setSchoolsOpen(false)} />
+              </div>
+            )}
+          </div>
         </nav>
 
-        {/* Action Zone */}
-        <div className="hidden lg:flex items-center gap-3 shrink-0">
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <Link
             to="/dashboard"
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 hover:text-[#0878E8] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:text-[#0878E8]"
           >
-            <LayoutDashboard className="w-4 h-4" />
+            <LayoutDashboard className="h-4 w-4" />
             Dashboard
           </Link>
           {user ? (
             <Link
               to="/dashboard"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#10243A] text-white text-sm font-medium hover:bg-[#193554] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#10243A] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#193554]"
             >
-              <UserIcon className="w-4 h-4" />
+              <UserIcon className="h-4 w-4" />
               <span className="max-w-[140px] truncate">
                 {user.displayName || user.email?.split('@')[0] || 'Student'}
               </span>
             </Link>
           ) : (
-            <div className="flex items-center gap-2 shrink-0">
+            <>
               <Link
                 to="/login"
-                className="px-3.5 py-2 text-sm font-medium text-[#10243A] hover:text-[#0878E8] transition-colors whitespace-nowrap shrink-0"
+                className="whitespace-nowrap px-2.5 py-2 text-sm font-medium text-[#10243A] transition-colors hover:text-[#0878E8]"
               >
                 Login
               </Link>
               <Link
                 to="/register"
-                className="px-4 py-2 rounded-lg bg-[#0878E8] text-white text-sm font-semibold hover:bg-[#0663C2] transition-colors whitespace-nowrap shrink-0"
+                className="whitespace-nowrap rounded-lg bg-[#0878E8] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0663C2]"
               >
                 Sign Up
               </Link>
-            </div>
+            </>
           )}
         </div>
 
-        {/* Mobile Menu Toggle */}
         <button
           type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
+          onClick={() => setMobileOpen((open) => !open)}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
-          className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#10243A] hover:bg-slate-100 transition-colors"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#10243A] transition-colors hover:bg-slate-100 lg:hidden"
         >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {/* Blue Python Topic Navigation Bar */}
-      <div className="bg-[#0878E8] text-white border-t border-[#0663C2]">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Existing Python topic navigation is preserved */}
+      <div className="border-t border-[#0663C2] bg-[#0878E8] text-white">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Python programming topics"
-            className="flex items-center gap-1 overflow-x-auto py-1.5 no-scrollbar"
+            className="no-scrollbar flex items-center gap-1 overflow-x-auto py-1.5"
           >
             {PYTHON_TOPIC_BAR.map((topic) => {
               const isCurrent = location.pathname === topic.to;
@@ -120,7 +258,7 @@ export function Header() {
                 <Link
                   key={topic.label}
                   to={topic.to}
-                  className={`px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+                  className={`shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
                     isCurrent
                       ? 'bg-[#10243A] text-white'
                       : 'text-white/95 hover:bg-white/15 hover:text-white'
@@ -134,9 +272,9 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile navigation and expandable school submenu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-1">
+        <div className="space-y-1 border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
           {MAIN_NAV_LINKS.map((item) => (
             <NavLink
               key={item.to}
@@ -144,9 +282,9 @@ export function Header() {
               end={item.to === '/'}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
-                `block px-3 py-2.5 rounded-lg text-sm font-medium ${
+                `block rounded-lg px-3 py-2.5 text-sm font-medium ${
                   isActive
-                    ? 'bg-[#0878E8]/10 text-[#0878E8] font-semibold'
+                    ? 'bg-[#0878E8]/10 font-semibold text-[#0878E8]'
                     : 'text-slate-700 hover:bg-slate-50'
                 }`
               }
@@ -154,25 +292,41 @@ export function Header() {
               {item.label}
             </NavLink>
           ))}
-          <NavLink
+
+          <button
+            type="button"
+            onClick={() => setMobileSchoolsOpen((open) => !open)}
+            aria-expanded={mobileSchoolsOpen}
+            className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-[#10243A] hover:bg-slate-50"
+          >
+            Learning Schools
+            <ChevronDown className={`h-4 w-4 transition-transform ${mobileSchoolsOpen ? 'rotate-180' : ''}`} />
+          </button>
+          {mobileSchoolsOpen && (
+            <div className="ml-2 rounded-xl border border-slate-200 p-2">
+              <SchoolMenuItems
+                onNavigate={() => {
+                  setMobileOpen(false);
+                  setMobileSchoolsOpen(false);
+                }}
+              />
+            </div>
+          )}
+
+          <Link
             to="/dashboard"
             onClick={() => setMobileOpen(false)}
-            className={({ isActive }) =>
-              `block px-3 py-2.5 rounded-lg text-sm font-medium ${
-                isActive
-                  ? 'bg-[#0878E8]/10 text-[#0878E8] font-semibold'
-                  : 'text-slate-700 hover:bg-slate-50'
-              }`
-            }
+            className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
             Student Dashboard
-          </NavLink>
-          <div className="pt-3 mt-3 border-t border-slate-200 flex items-center gap-3">
+          </Link>
+
+          <div className="mt-3 flex items-center gap-3 border-t border-slate-200 pt-3">
             {user ? (
               <Link
                 to="/dashboard"
                 onClick={() => setMobileOpen(false)}
-                className="w-full text-center px-4 py-2.5 rounded-lg bg-[#10243A] text-white text-sm font-semibold"
+                className="w-full rounded-lg bg-[#10243A] px-4 py-2.5 text-center text-sm font-semibold text-white"
               >
                 Account ({user.displayName || user.email?.split('@')[0] || 'Student'})
               </Link>
@@ -181,14 +335,14 @@ export function Header() {
                 <Link
                   to="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="flex-1 text-center px-4 py-2.5 rounded-lg border border-slate-300 text-[#10243A] text-sm font-medium"
+                  className="flex-1 rounded-lg border border-slate-300 px-4 py-2.5 text-center text-sm font-medium text-[#10243A]"
                 >
                   Login
                 </Link>
                 <Link
                   to="/register"
                   onClick={() => setMobileOpen(false)}
-                  className="flex-1 text-center px-4 py-2.5 rounded-lg bg-[#0878E8] text-white text-sm font-semibold"
+                  className="flex-1 rounded-lg bg-[#0878E8] px-4 py-2.5 text-center text-sm font-semibold text-white"
                 >
                   Sign Up
                 </Link>
