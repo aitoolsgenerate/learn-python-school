@@ -1,0 +1,6 @@
+{
+  "name": "Learn Python School",
+  "description": "Learn Python Step by Step – Practice, Code, and Become a Programmer. Interactive Python tutorials, browser-based Pyodide execution, exercises, quizzes, student dashboard, and certificates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
